@@ -193,8 +193,11 @@ Applied above: law of proximity (spacing) and the Doherty threshold (400 ms). Th
   Never start the app for this.
 - UI pull requests are reviewed on base and head renders side by side (`compose-preview-review` skill).
 - Without the tool, the report says that the UI change was not checked visually.
-- Renders stay local. The hosted catalog and UI Builder (ui.coo.ee) keep previews and designs on an external
-  server. Use them only for public projects.
+- Render only locally: the `compose-preview` CLI, its local MCP server (`compose-preview mcp serve`) or
+  `compose-preview ui-builder` on 127.0.0.1. Never send previews, designs or code to the hosted catalog or UI
+  Builder (preview.coo.ee, ui.coo.ee), and never run `share-preview` or `auth`. Claude Code blocks them in
+  `permissions.deny`: `mcp__plugin_compose-preview_compose-preview-catalog` plus matching `Bash` and `WebFetch`
+  rules.
 
 ## Checklist before release
 
