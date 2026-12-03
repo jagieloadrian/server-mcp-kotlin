@@ -24,9 +24,9 @@ standards. The skills hold platform detail and traps. The standards hold the dec
 - Tests (`android-skills:android-testing`): Kotest assertions and MockK ([07](07-testing.md)) instead of
   `assertEquals` and the skill's fakes-first default. Its Compose test rules (v2 test APIs, one shared scheduler,
   semantics selectors, test clock) apply as written.
-- Screenshots (`android-skills:android-testing`): a UI change is checked with local compose-preview renders
-  ([general/05](../general/05-ui-ux.md), Checking UI changes). Roborazzi or Paparazzi only where the project
-  already has them.
+- Screenshots (`android-skills:android-testing`): only local screenshot tests that write PNGs into the build
+  directory, such as Roborazzi or Paparazzi. Never a hosted screenshot service ([general/05](../general/05-ui-ux.md),
+  Checking UI changes).
 
 ## Which skill when
 
@@ -36,6 +36,8 @@ standards. The skills hold platform detail and traps. The standards hold the dec
   side effects and performance. Reviewing UI: `android-skills:android-ux` and its M3 audit.
 - `android-retrofit`, `rxjava-migration`, `pdf-annotations` and the Hilt parts only when the project already uses
   that technology.
+- `android-skills:android-source-search` downloads public AOSP and AndroidX source. Use the sources that the IDE or
+  Gradle already downloaded first.
 - Skills and tools that a skill points to but that are not installed (Google's `testing-setup` skill, the
   `android-sources` MCP server) are installed only after asking.
 
