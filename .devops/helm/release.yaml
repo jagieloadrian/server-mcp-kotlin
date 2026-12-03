@@ -19,7 +19,7 @@ spec:
         name: flux-system
         namespace: flux-system
   values:
-    image: ghcr.io/jagieloadrian/server-mcp-kotlin:main-20261118222738-0579da6
+    image: ghcr.io/jagieloadrian/server-mcp-kotlin:main-20261203203245-d561770
     route:
       hostname: server-mcp-kotlin.home.arpa
     env:
