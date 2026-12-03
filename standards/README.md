@@ -39,6 +39,7 @@ The MCP server names each standard by its path without `.md`, for example `kotli
 | [08-spring-boot.md](kotlin/08-spring-boot.md) | Spring Boot: build plugins, injection, config, Bean Validation, transactions, test slices |
 | [09-java-to-kotlin.md](kotlin/09-java-to-kotlin.md) | Converting Java files: four passes, checklist, interop and framework pitfalls |
 | [10-apollo-graphql.md](kotlin/10-apollo-graphql.md) | Apollo Kotlin: setup, client, operations, errors, normalized cache |
+| [11-android-skills.md](kotlin/11-android-skills.md) | Using the Android and Material 3 agent skills with these standards: precedence, overrides |
 
 ## Sources
 
