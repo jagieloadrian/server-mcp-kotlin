@@ -6,6 +6,7 @@ while working on them.
 ## Layout
 
 - `general/`: rules for every project and language.
+- `infra/`: rules for the homelab infrastructure repo (Terraform, Kubernetes, Flux, Helm, Istio).
 - `<language>/`: how the general rules apply in one language, plus its own idioms, tools and frameworks. Today
   only `kotlin/`. A new language gets its own directory with the same kind of files.
 
@@ -24,6 +25,15 @@ The MCP server names each standard by its path without `.md`, for example `kotli
 | [07-ai-assistants.md](general/07-ai-assistants.md) | Rules for Claude and other agents working in these repos |
 | [08-sdd-speckit-flow.md](general/08-sdd-speckit-flow.md) | Spec-kit command order, analyze rounds, branches |
 | [09-agents.md](general/09-agents.md) | Delegating to subagents, checking their output, project setup, building agent apps |
+
+### infra
+
+| File | Covers |
+|------|--------|
+| [terraform.md](infra/terraform.md) | Roots, ownership versus Flux, versions, variables, state, credentials, changes |
+| [kubernetes.md](infra/kubernetes.md) | Cluster shape, images and architectures, resources, placement, security, probes |
+| [flux-helm.md](infra/flux-helm.md) | GitOps rules, layers, variables, HelmRelease, charts |
+| [istio.md](infra/istio.md) | Ambient data plane, mTLS, authorization, exposure |
 
 ### kotlin
 
