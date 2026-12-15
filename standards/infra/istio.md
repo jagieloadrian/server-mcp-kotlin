@@ -17,6 +17,9 @@
 
 - Every app in `apps` has an AuthorizationPolicy with `action: ALLOW` and L4 `principals`: the gateway and the
   named callers, nothing else ([06-devops-homelab](../general/06-devops-homelab.md)).
+- A workload that nobody calls gets an ALLOW policy without rules, which allows nothing.
+- A client outside the mesh (Prometheus) has no identity to name. Admit it with `notPrincipals: ["*"]` limited to
+  the port it needs; that refuses every mesh workload.
 - A policy on a workload selector in an ambient namespace uses only L4 fields; ztunnel cannot enforce L7 fields
   and the rule would deny.
 - Panels without their own login sit behind the identity provider through `ext_authz` on the gateway.
