@@ -21,8 +21,11 @@
 
 - The cluster is the one the infra repo describes, e.g. k3s on two nodes, Istio ambient, Gateway API
   `home-gateway` in `istio-ingress`.
-- Identity provider: Authelia. Each app's OIDC client issues JWT access tokens that carry the `groups` claim;
-  Authelia issues opaque access tokens unless the client is configured otherwise.
+- Identity provider: Authentik at `auth.<domain>`, sign-in with Google, a new user waits for the owner to put
+  them in `admins` or `family`. Panels without their own login sit behind Authentik forward auth (ext_authz on
+  `home-gateway`). An app with its own OIDC gets an Authentik OAuth2 provider in the infra repo's blueprint; its
+  tokens are signed JWTs, and the `profile` scope returns group names in `groups`, inside the tokens only with
+  "Include claims in id_token" on.
 - Namespace `apps`, host `<app>.home.arpa`. Access is limited by AuthorizationPolicy.
 - Probes on `/health/live` and `/health/ready`.
 - Memory request equals limit. No CPU limit.
