@@ -32,7 +32,5 @@ private suspend fun serveStdio(standards: Standards) {
 private suspend fun serveHttp(
     standards: Standards,
     allowedHosts: List<String>,
-) {
-    embeddedServer(CIO, port = HTTP_PORT, host = HTTP_BIND_ADDRESS) { standardsHttp(standards, allowedHosts) }
-        .startSuspend(wait = true)
-}
+) = embeddedServer(CIO, port = HTTP_PORT, host = HTTP_BIND_ADDRESS) { standardsHttp(standards, allowedHosts) }
+    .startSuspend(wait = true)
