@@ -1,5 +1,5 @@
 <configuration>
-    <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+    <appender name="json" class="ch.qos.logback.core.ConsoleAppender">
         <target>${LOG_TARGET:-System.err}</target>
         <encoder class="net.logstash.logback.encoder.LogstashEncoder">
             <fieldNames>
@@ -13,8 +13,14 @@
             <includeMdcKeyName>traceId</includeMdcKeyName>
         </encoder>
     </appender>
+    <appender name="plain" class="ch.qos.logback.core.ConsoleAppender">
+        <target>${LOG_TARGET:-System.err}</target>
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %-5level %logger - %msg%n%ex</pattern>
+        </encoder>
+    </appender>
     <logger name="io.ktor" level="INFO"/>
     <root level="WARN">
-        <appender-ref ref="console"/>
+        <appender-ref ref="${LOG_FORMAT:-json}"/>
     </root>
 </configuration>
