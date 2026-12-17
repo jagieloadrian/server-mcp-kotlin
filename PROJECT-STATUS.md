@@ -64,6 +64,8 @@
 ### 2026-12-17, `feature-8/standards-compliance`
 - Code checked against `standards/`: git pull runs in `runInterruptible`, `serveHttp` has an expression body,
   HTTP and tool tests share `StandardsServerTest` (`@Nested`), `LOG_FORMAT=plain` for local runs.
+- Logging: startup mode, each tool call and the git pull result with its duration at INFO; library loggers stay at
+  WARN. Each format is an included `logback-<format>.xml`, so logback never prints its status to stdout (stdio).
 
 ## Decisions
 - Two transports: stdio for the local `claude mcp add`, HTTP for the homelab, chosen by `MCP_HTTP_HOSTS`.
@@ -122,7 +124,7 @@ See README.md: local stdio via `installDist` + `claude mcp add`, homelab via
   `feature-8/server-mcp-kotlin`, `flux reconcile kustomization server-mcp-kotlin -n flux-system --with-source`.
 - Protected `main`: set `DEPLOY_APP_CLIENT_ID` / `DEPLOY_APP_PRIVATE_KEY` (homelab-infra `docs/apps.md`).
 - Open risk: RAM and startup measured on amd64 only; check on the RPi after the first rollout.
-- Open risk: the daily git pull runs inside the first tool call and took about 20 s over SSH locally. JGit also
-  warns "EdDSA provider not supported" for an ed25519 key from the SSH agent.
+- Open risk: the daily git pull runs inside the first tool call and took about 20 s over SSH locally (now logged
+  with its duration). JGit also warns "EdDSA provider not supported" for an ed25519 key from the SSH agent.
 - Standards follow-ups: "ponytail without `ponytail:` markers" in `general/07`. Python and C/C++ directories when
   needed.
