@@ -8,6 +8,7 @@ import kotlinx.coroutines.sync.withLock
 import org.eclipse.jgit.api.MergeCommand.FastForwardMode
 import org.eclipse.jgit.storage.file.FileRepositoryBuilder
 import java.io.File
+import kotlin.time.measureTimedValue
 
 private const val SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000L
 private const val PULL_TIMEOUT_SECONDS = 15
@@ -49,16 +50,21 @@ internal class Standards(
             logger.warn { "$dir is not in a git repository, serving local files" }
             return
         }
-        KGit.open(gitDir).use { git ->
-            val result =
-                git.pull {
-                    setRebase(false)
-                    setFastForward(FastForwardMode.FF_ONLY)
-                    setTimeout(PULL_TIMEOUT_SECONDS)
+        val (result, elapsed) =
+            measureTimedValue {
+                KGit.open(gitDir).use { git ->
+                    git.pull {
+                        setRebase(false)
+                        setFastForward(FastForwardMode.FF_ONLY)
+                        setTimeout(PULL_TIMEOUT_SECONDS)
+                    }
                 }
-            if (!result.isSuccessful) {
-                logger.warn { "Git pull not applied for $dir (${result.mergeResult?.mergeStatus}), serving local copy" }
             }
+        val status = result.mergeResult?.mergeStatus
+        if (result.isSuccessful) {
+            logger.info { "Git pull for $dir: $status in $elapsed" }
+        } else {
+            logger.warn { "Git pull not applied for $dir ($status) in $elapsed, serving local copy" }
         }
     }
 
