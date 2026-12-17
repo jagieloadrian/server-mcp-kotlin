@@ -21,6 +21,7 @@ dependencies {
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)
     testImplementation(libs.kotest.assertions)
+    testImplementation(libs.logback.classic)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.mcp.client)
     testImplementation(libs.mcp.testing)

@@ -1,0 +1,8 @@
+<included>
+    <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+        <target>${LOG_TARGET:-System.err}</target>
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %-5level %logger - %msg%n%ex</pattern>
+        </encoder>
+    </appender>
+</included>
