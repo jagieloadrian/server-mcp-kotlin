@@ -2,9 +2,9 @@ import com.github.syari.kgit.KGit
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
 import org.eclipse.jgit.api.MergeCommand.FastForwardMode
 import org.eclipse.jgit.storage.file.FileRepositoryBuilder
 import java.io.File
@@ -28,7 +28,7 @@ internal class Standards(
             if (now - lastSync < SYNC_INTERVAL_MS) return@withLock
             lastSync = now
             try {
-                withContext(Dispatchers.IO) { pull() }
+                runInterruptible(Dispatchers.IO) { pull() }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
