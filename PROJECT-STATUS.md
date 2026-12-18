@@ -61,6 +61,12 @@
 - Standards: the OIDC provider owns users and roles (`general/04`, Identity and roles). Roles come from the
   `groups` claim named `<app>-<role>`; 401 without a valid token, 403 without the role; no local passwords.
 
+### 2026-12-17, `feature-8/standards-compliance`
+- Code checked against `standards/`: git pull runs in `runInterruptible`, `serveHttp` has an expression body,
+  HTTP and tool tests share `StandardsServerTest` (`@Nested`), `LOG_FORMAT=plain` for local runs.
+- Logging: startup mode, each tool call and the git pull result with its duration at INFO; library loggers stay at
+  WARN. Each format is an included `logback-<format>.xml`, so logback never prints its status to stdout (stdio).
+
 ## Decisions
 - Two transports: stdio for the local `claude mcp add`, HTTP for the homelab, chosen by `MCP_HTTP_HOSTS`.
 - Stateless Streamable HTTP: both tools are read-only, so no session store and any replica can answer.
@@ -99,6 +105,9 @@
 - Local sign-in and platform-held roles are dropped; existing apps migrate when their auth code next changes.
 - Spec-kit features use `feature-<n>/` branches; `analyze` runs up to five rounds and stops at a clean round.
 - Project-specific safety bans removed from the standards stay out; they were not moved to project files.
+- Ktor rules left out on purpose: EngineMain and `AppConfigLoader` (one env var, stdio has no engine), StatusPages
+  and OpenAPI (MCP has its own JSON-RPC errors, no REST API), `/metrics` and OIDC (no consumer, read-only LAN
+  service behind an AuthorizationPolicy).
 - History rewrite used `git commit-tree` so the index and working tree (staged `.idea` files) stayed untouched.
 
 ## Usage
@@ -106,7 +115,6 @@ See README.md: local stdio via `installDist` + `claude mcp add`, homelab via
 `claude mcp add --transport http --scope user standards http://server-mcp-kotlin.home.arpa/mcp`.
 
 ## Next steps
-- Push `feature-4/manual-editing`, open its PR with a Conventional Commit title and squash-merge it.
 - StatisticsService still has local users (`AUTH_LOCAL`, `ADMIN_PASSWORD`); migrate it to Authelia groups.
 - Authelia: configure each app client for JWT access tokens with `groups`; verify the exact settings first.
 - Open risk: spec-kit scripts may expect `<NNN>-<name>` branches; check on the first spec-kit feature.
@@ -116,7 +124,7 @@ See README.md: local stdio via `installDist` + `claude mcp add`, homelab via
   `feature-8/server-mcp-kotlin`, `flux reconcile kustomization server-mcp-kotlin -n flux-system --with-source`.
 - Protected `main`: set `DEPLOY_APP_CLIENT_ID` / `DEPLOY_APP_PRIVATE_KEY` (homelab-infra `docs/apps.md`).
 - Open risk: RAM and startup measured on amd64 only; check on the RPi after the first rollout.
-- Open risk: the daily git pull runs inside the first tool call and took about 20 s over SSH locally. JGit also
-  warns "EdDSA provider not supported" for an ed25519 key from the SSH agent.
+- Open risk: the daily git pull runs inside the first tool call and took about 20 s over SSH locally (now logged
+  with its duration). JGit also warns "EdDSA provider not supported" for an ed25519 key from the SSH agent.
 - Standards follow-ups: "ponytail without `ponytail:` markers" in `general/07`. Python and C/C++ directories when
   needed.

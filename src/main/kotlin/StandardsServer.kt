@@ -1,3 +1,4 @@
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.ktor.server.application.Application
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.get
@@ -25,6 +26,8 @@ internal const val READY_PATH = "/health/ready"
 private const val SERVER_NAME = "standards"
 private const val SERVER_VERSION = "1.0.0"
 
+private val logger = KotlinLogging.logger {}
+
 internal fun standardsServer(standards: Standards): Server =
     Server(
         Implementation(name = SERVER_NAME, version = SERVER_VERSION),
@@ -38,6 +41,7 @@ internal fun standardsServer(standards: Standards): Server =
             description = "List the user's coding standards as `name: summary`. Call before writing or reviewing code.",
         ) {
             standards.sync()
+            logger.info { LIST_TOOL }
             CallToolResult(listOf(TextContent(standards.list())))
         }
 
@@ -58,12 +62,15 @@ internal fun standardsServer(standards: Standards): Server =
         ) { request ->
             standards.sync()
             val name = (request.arguments?.get(NAME_ARGUMENT) as? JsonPrimitive)?.contentOrNull.orEmpty()
-            val text =
-                standards.get(name)
-                    ?: return@addTool CallToolResult(
-                        listOf(TextContent("Unknown standard '$name'. Available:\n${standards.list()}")),
-                        isError = true,
-                    )
+            val text = standards.get(name)
+            if (text == null) {
+                logger.info { "$GET_TOOL: unknown standard '$name'" }
+                return@addTool CallToolResult(
+                    listOf(TextContent("Unknown standard '$name'. Available:\n${standards.list()}")),
+                    isError = true,
+                )
+            }
+            logger.info { "$GET_TOOL: $name" }
             CallToolResult(listOf(TextContent(text)))
         }
     }

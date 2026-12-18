@@ -1,19 +1,9 @@
 <configuration>
-    <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
-        <target>${LOG_TARGET:-System.err}</target>
-        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
-            <fieldNames>
-                <timestamp>timestamp</timestamp>
-                <logger>logger</logger>
-                <version>[ignore]</version>
-                <levelValue>[ignore]</levelValue>
-                <thread>[ignore]</thread>
-            </fieldNames>
-            <timeZone>UTC</timeZone>
-            <includeMdcKeyName>traceId</includeMdcKeyName>
-        </encoder>
-    </appender>
+    <include resource="logback-${LOG_FORMAT:-json}.xml"/>
     <logger name="io.ktor" level="INFO"/>
+    <logger name="Main" level="INFO"/>
+    <logger name="Standards" level="INFO"/>
+    <logger name="StandardsServer" level="INFO"/>
     <root level="WARN">
         <appender-ref ref="console"/>
     </root>

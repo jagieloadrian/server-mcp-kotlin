@@ -35,7 +35,8 @@ claude mcp add --transport http --scope user standards http://server-mcp-kotlin.
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `MCP_HTTP_HOSTS` | unset | Comma-separated `Host` values to accept. Set: HTTP on `0.0.0.0:8080`. Unset: stdio. |
-| `LOG_TARGET` | `System.err` | Where the JSON logs go. stdout carries JSON-RPC in stdio mode, so keep the default there. |
+| `LOG_TARGET` | `System.err` | Where the logs go. stdout carries JSON-RPC in stdio mode, so keep the default there. |
+| `LOG_FORMAT` | `json` | `plain` for readable logs in local runs. |
 
 HTTP endpoints:
 
